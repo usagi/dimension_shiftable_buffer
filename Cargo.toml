@@ -1,17 +1,21 @@
 [package]
-authors = ["USAGI.NETWORK / Usagi Ito <the@usagi.network>"]
-categories = ["data-structures"]
-description = "A dimension shiftable buffer"
-edition = "2018"
-keywords = ["dimension", "shiftable", "buffer", "valarray", "slice"]
 name = "dimension_shiftable_buffer"
-version = "1.0.0"
-license = "MIT"
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.100.1"
+authors = ["USAGI.NETWORK / Usagi Ito <the@usagi.network>"]
+description = "Safe, zero-dependency, no_std contiguous buffer with runtime-shiftable N-dimensional views and const-generic [T; N] bridges."
+documentation = "https://docs.rs/dimension_shiftable_buffer"
 repository = "https://github.com/usagi/dimension_shiftable_buffer"
+readme = "README.md"
+license = "MIT"
+keywords = ["dimension", "shiftable", "buffer", "valarray", "slice"]
+categories = ["data-structures", "no-std"]
+exclude = [".github/*"]
 
 [features]
-csv = [] # + Csv trait feature; ::from_csv(), .to_csv(), .to_csv_dimensional
 default = ["csv"]
+csv = []
 
-[dependencies]
-thiserror = "1.0.20"
+[lints.rust]
+unsafe_code = "forbid"

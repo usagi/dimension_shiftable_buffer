@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [master, main]
+    tags: ["*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTDOCFLAGS: -D warnings
+
+jobs:
+  check:
+    name: Check, Test, Clippy & Fmt
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Clippy (no-default-features)
+        run: cargo clippy --no-default-features --lib -- -D warnings -D clippy::pedantic
+      - name: Clippy (all-targets, all-features)
+        run: cargo clippy --all-targets --all-features -- -D warnings -D clippy::pedantic
+      - name: Test (no-default-features)
+        run: cargo test --no-default-features --lib
+      - name: Test (all-features)
+        run: cargo test --all-features
+      - name: Build rustdoc
+        run: cargo doc --no-deps --all-features
